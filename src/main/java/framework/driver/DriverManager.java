@@ -9,8 +9,7 @@ public class DriverManager {
 
     public static WebDriver getDriver() {
         if (driver == null) {
-            SafariOptions safariOptions = new SafariOptions();
-            driver = new SafariDriver(safariOptions);
+            driver = new SafariDriver();
         }
         return driver;
     }

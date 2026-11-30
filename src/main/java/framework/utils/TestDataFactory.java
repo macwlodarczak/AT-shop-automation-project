@@ -1,23 +1,42 @@
 package framework.utils;
+import framework.models.UserDto;
+import framework.models.UserEntry;
+import framework.models.UsersWrapper;
+import tools.jackson.databind.ObjectMapper;
 
-public class TestDataFactory extends Dictionary{
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.List;
 
-    public void createUsersCredentialsToLogin(String username) {
-        if (username == getClientUsername()) {
-            setUsername(getClientUsername());
-            setPassword(getClientPassword());
+public class TestDataFactory {
+    private static final ObjectMapper mapper = new ObjectMapper();
+
+    public static List<UserDto> getUsers() throws IOException {
+
+        InputStream input = TestDataFactory.class
+                .getClassLoader()
+                .getResourceAsStream("users.json");
+
+        if (input == null) {
+            throw new FileNotFoundException("users.json not found");
+        }
+
+        try (input) {
+            UsersWrapper usersWrapper =
+                    mapper.readValue(input, UsersWrapper.class);
+
+            return usersWrapper.getUsers().stream()
+                    .map(UserEntry::getClient)
+                    .toList();
         }
     }
 
-    public String clientUsername() {
-        return getUsername();
-    }
-
-    public String clientPassword() {
-        return getPassword();
-    }
-    public String clientFirstName() {
-        return getClientFirstName();
+    public UserDto getUserByUsername(String username) throws IOException {
+        return getUsers().stream()
+                .filter(user -> user.getUsername().equals(username))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("User not found: " + username));
     }
 
 }

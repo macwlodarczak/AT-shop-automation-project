@@ -1,0 +1,13 @@
+{
+  "users": [
+    {
+      "client": {
+        "username": "client",
+        "password": "client",
+        "firstName": "Alice",
+        "lastName": "Smith",
+        "email": "alice.smith@yahoo.com"
+      }
+    }
+  ]
+}
