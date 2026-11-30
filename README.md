@@ -18,7 +18,6 @@ AT-shop-automation-project/
 │       │   └── tests/
 │       │
 │       └── resources/
-│           └── testdata/
 │
 ├── pom.xml
 ├── .gitignore
