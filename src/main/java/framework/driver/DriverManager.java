@@ -7,9 +7,12 @@ import org.openqa.selenium.safari.SafariOptions;
 public class DriverManager {
     private static WebDriver driver;
 
-    public static WebDriver getDriver() {
+    public static WebDriver getDriver(String browser) {
         if (driver == null) {
-            driver = new SafariDriver();
+            if(browser == "Safari") {
+                driver = new SafariDriver();
+            } else
+                throw new RuntimeException("Switch to another browser in src/test/java/tests/Base.java");
         }
         return driver;
     }

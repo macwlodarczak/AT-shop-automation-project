@@ -11,7 +11,7 @@ public class Base {
 
     @BeforeEach
     public void setUp() {
-        driver = DriverManager.getDriver();
+        driver = DriverManager.getDriver("Safari");
         DriverSettings.maximizeWindow(driver);
     }
 

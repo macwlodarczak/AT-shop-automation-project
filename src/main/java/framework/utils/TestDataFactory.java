@@ -21,7 +21,6 @@ public class TestDataFactory {
         if (input == null) {
             throw new FileNotFoundException("users.json not found");
         }
-
         try (input) {
             UsersWrapper usersWrapper =
                     mapper.readValue(input, UsersWrapper.class);
@@ -31,12 +30,10 @@ public class TestDataFactory {
                     .toList();
         }
     }
-
     public UserDto getUserByUsername(String username) throws IOException {
         return getUsers().stream()
                 .filter(user -> user.getUsername().equals(username))
                 .findFirst()
                 .orElseThrow(() -> new RuntimeException("User not found: " + username));
     }
-
 }
