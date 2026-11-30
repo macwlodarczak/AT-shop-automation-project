@@ -6,13 +6,14 @@ AT-shop-automation-project/
 ├── src/
 │   ├── main/
 │   │   └── java/
-│   │       └── framework/
-│   │           ├── config/
-│   │           ├── driver/
-│   │           ├── models/
-│   │           ├── pages/
-│   │           └── utils/
-│   │
+│   │       ├── framework/
+│   │       │   ├── config/
+│   │       │   ├── driver/
+│   │       │   ├── models/
+│   │       │   ├── pages/
+│   │       │   ├── utils/
+│   │       │   └── waits/
+│   │       └── resources/
 │   └── test/
 │       ├── java/
 │       │   └── tests/
