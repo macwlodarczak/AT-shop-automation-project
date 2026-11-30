@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class Login extends Base {
 
@@ -31,6 +32,9 @@ public class Login extends Base {
         loginPage.login(client.getUsername(), client.getPassword());
 
         String welcomeTitle = db.getWelcomeTitle();
-        assertEquals(String.format("Welcome, %s!", client.getFirstName()), welcomeTitle, "should be \"Welcome, Alice!\"");
+        String dashboardEmail = db.getDashboardEmail();
+
+        assertEquals(String.format("Welcome, %s!", client.getFirstName()), welcomeTitle, String.format("should be \"Welcome, %s!\"", client.getFirstName()));
+        assertNotNull(dashboardEmail, "Email should not be null");
     }
 }
