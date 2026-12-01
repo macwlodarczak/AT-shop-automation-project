@@ -22,7 +22,7 @@ public class Login extends Base {
         Dashboard db = new Dashboard(driver);
 
         try {
-            client = td.getUserByUsername("client");
+            client = td.getUserByUsername("client2");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

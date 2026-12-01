@@ -7,6 +7,13 @@
         "firstName": "Alice",
         "lastName": "Smith",
         "email": "alice.smith@yahoo.com"
+      },
+      "client": {
+        "username": "client2",
+        "password": "client2",
+        "firstName": "Bob",
+        "lastName": "Johnson",
+        "email": "bob.johnson@google.com"
       }
     }
   ]

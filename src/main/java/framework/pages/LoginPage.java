@@ -13,8 +13,8 @@ public class LoginPage extends BasePage {
     }
 
     public void login(String username, String password) {
-        enterText(usernameInputField, "client");
-        enterText(passwordInputField, "client");
+        enterText(usernameInputField, username);
+        enterText(passwordInputField, password);
         click(signInBtn);
     }
 }
