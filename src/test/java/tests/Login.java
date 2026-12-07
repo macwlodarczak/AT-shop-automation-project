@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 public class Login extends Base {
 
     @Test
-    public void should_login_successfully_When_correct_credentials() {
+    public void should_loginSuccessfully_when_credentialsAreCorrect() {
         TestDataFactory td = new TestDataFactory();
         UserDto client;
         LoginPage loginPage = new LoginPage(driver);
@@ -36,5 +36,18 @@ public class Login extends Base {
 
         assertEquals(String.format("Welcome, %s!", client.getFirstName()), welcomeTitle, String.format("should be \"Welcome, %s!\"", client.getFirstName()));
         assertNotNull(dashboardEmail, "Email should not be null");
+    }
+
+    @Test
+    public void should_rejectLogin_when_credentialsAreInvalid() {
+        TestDataFactory td = new TestDataFactory();
+        UserDto client;
+        LoginPage loginPage = new LoginPage(driver);
+
+        loginPage.getPage(BasePage.hostUrl());
+        loginPage.login(td.createFakeUser(), td.createFakePassword());
+
+        String errorMsg = loginPage.getErrorToastMessage();
+        assertEquals("Invalid username/password", errorMsg, "smthng");
     }
 }

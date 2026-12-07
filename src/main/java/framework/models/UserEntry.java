@@ -11,4 +11,7 @@ public class UserEntry {
     public void setClient(UserDto client) {
         this.client = client;
     }
+
+    public UserEntry() {
+    }
 }

@@ -10,13 +10,13 @@ public class Base {
     protected WebDriver driver;
 
     @BeforeEach
-    public void setUp() {
+    protected void setUp() {
         driver = DriverManager.getDriver("Safari");
         DriverSettings.maximizeWindow(driver);
     }
 
     @AfterEach
-    public void quitDriver() {
+    protected void quitDriver() {
         DriverManager.quitDriver();
     }
 }
